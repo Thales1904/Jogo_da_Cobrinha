@@ -10,6 +10,7 @@
 #define COLUNAS 30 
 char tabuleiro[LINHAS][COLUNAS];
 
+int recorde = 0;
 
 struct COBRA
 {
@@ -32,15 +33,15 @@ void apagar(ponta *p);
 
 
 void criar_tabuleiro();
-void mostrar_tabuleiro();
+void mostrar_tabuleiro(int *pontoss);
 void cursor_no_topo();
 void frutas(int passos);
-int andar_direita(ponta *p);
-int andar_esquerda(ponta *p);
-int andar_cima(ponta *p);
-int andar_baixo(ponta *p);
+int andar_direita(ponta *p, int *pontoss);
+int andar_esquerda(ponta *p, int *pontoss);
+int andar_cima(ponta *p, int *pontoss);
+int andar_baixo(ponta *p, int *pontoss);
 
-void pontuacao();
+void pontuacao(int *pontoss);
 void you_win();
 void game_over();
 void jogo();
@@ -84,30 +85,36 @@ void jogo()
     int passos = 0;
     int vitoria = 1;
     char direcao;  
+    int tamanho = 0;
+    int pontos = 0;
     while (1)
     {
         frutas(passos);
-        mostrar_tabuleiro();          
+        mostrar_tabuleiro(&pontos);          
         direcao = _getch(); 
         
-        if (direcao == 'd') vitoria = andar_direita(&minha_cobra);
-        else if (direcao == 'w') vitoria = andar_cima(&minha_cobra);
-        else if(direcao == 's') vitoria = andar_baixo(&minha_cobra);
-        else if(direcao == 'a') vitoria = andar_esquerda(&minha_cobra);
-        else mostrar_tabuleiro();
+        if (direcao == 'd') vitoria = andar_direita(&minha_cobra, &pontos);
+        else if (direcao == 'w') vitoria = andar_cima(&minha_cobra, &pontos);
+        else if(direcao == 's') vitoria = andar_baixo(&minha_cobra, &pontos);
+        else if(direcao == 'a') vitoria = andar_esquerda(&minha_cobra, &pontos);
+        else mostrar_tabuleiro(&pontos);
+        tamanho = tamanho_cobra(&minha_cobra);
 
         if (vitoria == 0) 
         {
             system("cls");
             game_over();
+            if (pontos > recorde)
+                recorde = pontos;
             apagar(&minha_cobra);
             break;
         }
-        int tamanho = tamanho_cobra(&minha_cobra);
-        if (tamanho >= 20) 
+        if (tamanho == (LINHAS - 1) * (COLUNAS - 1)) 
         {
             system("cls");
             you_win(); 
+            if (pontos > recorde)
+                recorde = pontos;
             apagar(&minha_cobra);
             break;
         }
@@ -200,12 +207,12 @@ void criar_tabuleiro()
     {
         for (int j = 0; j < COLUNAS; j++) 
         {
-            if (i == 0 || i == 14) 
+            if (i == 0 || i == LINHAS - 1) 
                     tabuleiro[i][j] = '#';
 
             else 
             {
-                if (j == 0 || j == 29) 
+                if (j == 0 || j == COLUNAS - 1) 
                     tabuleiro[i][j] = '#';
                 else 
                     tabuleiro[i][j] = ' ';
@@ -214,29 +221,30 @@ void criar_tabuleiro()
     }
 }
 
-void mostrar_tabuleiro()
+void mostrar_tabuleiro(int *pontoss)
 {
     cursor_no_topo();
     for (int i = 0; i < LINHAS; i++)
     {
         for(int j = 0; j < COLUNAS; j++)
         {
-            if (i == 0 || i == 14)
+            if (i == 0 || i == LINHAS - 1)
             {
-                if (j == 29)
+                if (j == COLUNAS - 1)
                     printf("%c\n", tabuleiro[i][j]);
                 else 
                     printf("%c", tabuleiro[i][j]);
             }
             else
             {
-                if (j == 29)
+                if (j == COLUNAS - 1)
                     printf("%c\n", tabuleiro[i][j]); 
                 else 
                     printf("%c", tabuleiro[i][j]);
             }       
         }
     } 
+    pontuacao(pontoss);
     printf("Digite a direcao:  ");
 }
 
@@ -257,8 +265,8 @@ void frutas(int passos)
     {
         while (1)
         {
-            int x = 1 + (rand() % 98);
-            int y = 1 + (rand() % 18);
+            int x = 1 + (rand() % COLUNAS - 1);
+            int y = 1 + (rand() % LINHAS - 1);
 
             if (tabuleiro[y][x] != ' ')
                 continue;
@@ -303,7 +311,7 @@ void frutas(int passos)
 }
 
 
-int andar_direita(ponta *p)
+int andar_direita(ponta *p, int *pontoss)
 {
     int cx = p->cabeca->x + 1;
     int cy = p->cabeca->y;
@@ -345,6 +353,7 @@ int andar_direita(ponta *p)
                 aux = aux->prox;
             }
             cobra_corpo(p, rabo_x, rabo_y);
+            *pontoss +=1;
         }
         else if (destino == '$')
         {
@@ -361,12 +370,13 @@ int andar_direita(ponta *p)
             }
             tabuleiro[rabo_y][rabo_x] = ' ';
             inverter_cobra(p);
+            *pontoss +=1;
         }
     }
     return 1;
 }
 
-int andar_esquerda(ponta *p)
+int andar_esquerda(ponta *p, int *pontoss)
 {
     int cx = p->cabeca->x - 1;
     int cy = p->cabeca->y;
@@ -408,6 +418,7 @@ int andar_esquerda(ponta *p)
                 aux = aux->prox;
             }
             cobra_corpo(p, rabo_x, rabo_y);
+            *pontoss +=1;
         }
         else if (destino == '$')
         {
@@ -424,13 +435,14 @@ int andar_esquerda(ponta *p)
             }
             tabuleiro[rabo_y][rabo_x] = ' ';
             inverter_cobra(p);
+            *pontoss +=1;
 
         }
     }
     return 1;
 }
 
-int andar_cima(ponta *p)
+int andar_cima(ponta *p, int *pontoss)
 {
     int cx = p->cabeca->x;
     int cy = p->cabeca->y - 1;
@@ -472,6 +484,7 @@ int andar_cima(ponta *p)
                 aux = aux->prox;
             }
             cobra_corpo(p, rabo_x, rabo_y);
+            *pontoss +=1;
         }
         else if (destino == '$')
         {
@@ -488,13 +501,14 @@ int andar_cima(ponta *p)
             }
             tabuleiro[rabo_y][rabo_x] = ' ';
             inverter_cobra(p);
+            *pontoss +=1;
 
         }
     }
     return 1;
 }
 
-int andar_baixo(ponta *p)
+int andar_baixo(ponta *p, int *pontoss)
 {
     int cx = p->cabeca->x;
     int cy = p->cabeca->y + 1;
@@ -536,6 +550,7 @@ int andar_baixo(ponta *p)
                 aux = aux->prox;
             }
             cobra_corpo(p, rabo_x, rabo_y);
+            *pontoss +=1;
         }
         else if (destino == '$')
         {
@@ -552,6 +567,7 @@ int andar_baixo(ponta *p)
             }
             tabuleiro[rabo_y][rabo_x] = ' ';
             inverter_cobra(p);
+            *pontoss +=1;
 
         }
     }
@@ -666,14 +682,14 @@ void encerramento()
     printf("\n");
 }
 
-void pontuacao()
+void pontuacao(int *pontoss)
 {
 
     printf("+-----------------------------+\n");
     printf("|       ARCADE SCORE          |\n");
     printf("+--------------+--------------+\n");
     printf("|    SCORE     |    RECORD    |\n");
-    printf("|     %05d    |     %05d    |\n", pontos, recorde);
+    printf("|     %05d    |     %05d    |\n", *pontoss, recorde);
     printf("+--------------+--------------+\n");
 
 }
