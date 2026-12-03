@@ -40,6 +40,7 @@ int andar_esquerda(ponta *p);
 int andar_cima(ponta *p);
 int andar_baixo(ponta *p);
 
+void pontuacao();
 void you_win();
 void game_over();
 void jogo();
@@ -663,6 +664,18 @@ void encerramento()
     printf("  ============================================================================== \n");
     printf("                    Pressione qualquer tecla para encerrar...                    \n");
     printf("\n");
+}
+
+void pontuacao()
+{
+
+    printf("+-----------------------------+\n");
+    printf("|       ARCADE SCORE          |\n");
+    printf("+--------------+--------------+\n");
+    printf("|    SCORE     |    RECORD    |\n");
+    printf("|     %05d    |     %05d    |\n", pontos, recorde);
+    printf("+--------------+--------------+\n");
+
 }
 
 
