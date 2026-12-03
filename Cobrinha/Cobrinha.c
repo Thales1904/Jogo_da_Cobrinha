@@ -2,6 +2,7 @@
 // LINK DO GITHUB: https://github.com/Thales1904/Jogo_da_Cobrinha/tree/main
 
 
+
 //BLOCO DAS IMPORTAÇÕES:
 
 // Todas as importações usadas
@@ -14,13 +15,14 @@
 
 //BLOCO DO TABULEIRO:
 
-// Aqui eu defini as corrdenadas da  cobra quando ela nasce (mais ou menos o meio do tabuleiro)
-#define X_INICIAL 15
-#define Y_INICAL 8
-
 // Aqui eu defini o tamanho do tabuleiro
 #define LINHAS 15
 #define COLUNAS 30 
+
+// Aqui eu defini as corrdenadas da  cobra quando ela nasce (mais ou menos o meio do tabuleiro)
+#define Y_INICAL LINHAS / 2
+#define X_INICIAL COLUNAS / 2
+
 
 // Criei o tabuleiro de forma global
 char tabuleiro[LINHAS][COLUNAS];
@@ -143,7 +145,7 @@ void jogo()
             apagar(&minha_cobra); //apaga a cobra
             break; //termina o loop
         }
-        if (tamanho == (LINHAS - 1) * (COLUNAS - 1)) //se a cobra ocupar o tamanho do tabuleiro todo, ele vence
+        if (tamanho >= 20) //se a cobra ocupar pelo menos 20 de tamanho, ele vence
         {
             system("cls"); //mesma logica da derrota
             you_win(); // chama a tela de vitoria 
@@ -691,7 +693,7 @@ void regras()
     printf("    $ -> Fruta Especial: Bonus que inverte a cabeca da cobra com a cauda!                  \n");
     printf("\n");
     printf("   [ CONDICOES DE JOGO ]                                                                   \n");
-    printf("    * VITORIA : Preencha todos os espaços do tabuleiro para vencer o jogo.                 \n");
+    printf("    * VITORIA : Consiga pelo menos 20 de tamanho para vencer o jogo.                       \n");
     printf("    * DERROTA : Bater nas paredes da arena ou colidir com o proprio corpo.                 \n");
     printf("  =======================================================================================  \n");
     printf("   Desenvolvido por: Thales Trajano Farias                                                 \n");
