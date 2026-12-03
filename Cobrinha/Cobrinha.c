@@ -279,8 +279,8 @@ void frutas(int passos)
 
         while (1)
         {
-            int x = 1 + (rand() % 98);
-            int y = 1 + (rand() % 18);
+            int x = 1 + (rand() % COLUNAS - 1);
+            int y = 1 + (rand() % LINHAS - 1);
 
             if (tabuleiro[y][x] != ' ')
                 continue;
@@ -296,8 +296,8 @@ void frutas(int passos)
     {
         while (1)
         {
-            int x = 1 + (rand() % 98);
-            int y = 1 + (rand() % 18);
+            int x = 1 + (rand() % COLUNAS - 1);
+            int y = 1 + (rand() % LINHAS - 1);
 
             if (tabuleiro[y][x] != ' ')
                 continue;
@@ -368,7 +368,8 @@ int andar_direita(ponta *p, int *pontoss)
                 cy = y;
                 aux = aux->prox;
             }
-            tabuleiro[rabo_y][rabo_x] = ' ';
+            //tabuleiro[rabo_y][rabo_x] = ' ';
+            cobra_corpo(p, rabo_x, rabo_y);
             inverter_cobra(p);
             *pontoss +=1;
         }
@@ -433,7 +434,8 @@ int andar_esquerda(ponta *p, int *pontoss)
                 cy = y;
                 aux = aux->prox;
             }
-            tabuleiro[rabo_y][rabo_x] = ' ';
+            //tabuleiro[rabo_y][rabo_x] = ' ';
+            cobra_corpo(p, rabo_x, rabo_y);
             inverter_cobra(p);
             *pontoss +=1;
 
@@ -499,7 +501,8 @@ int andar_cima(ponta *p, int *pontoss)
                 cy = y;
                 aux = aux->prox;
             }
-            tabuleiro[rabo_y][rabo_x] = ' ';
+            //tabuleiro[rabo_y][rabo_x] = ' ';
+            cobra_corpo(p, rabo_x, rabo_y);
             inverter_cobra(p);
             *pontoss +=1;
 
@@ -565,7 +568,8 @@ int andar_baixo(ponta *p, int *pontoss)
                 cy = y;
                 aux = aux->prox;
             }
-            tabuleiro[rabo_y][rabo_x] = ' ';
+            //tabuleiro[rabo_y][rabo_x] = ' ';
+            cobra_corpo(p, rabo_x, rabo_y);
             inverter_cobra(p);
             *pontoss +=1;
 
